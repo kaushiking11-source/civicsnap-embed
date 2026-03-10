@@ -1,0 +1,2706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CivicSnap.ai — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Space+Mono:wght@400;700&family=Sora:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  /* ══════════════════════════════════
+     WhatsApp Design System Variables
+  ══════════════════════════════════ */
+  :root {
+    --wa-green:        #25D366;
+    --wa-dark-green:   #128C7E;
+    --wa-teal:         #075E54;
+    --wa-light-green:  #DCF8C6;
+    --wa-bg:           #ECE5DD;
+    --wa-chat-bg:      #0B141A;
+    --wa-panel:        #111B21;
+    --wa-panel-header: #202C33;
+    --wa-msg-out:      #005C4B;
+    --wa-msg-in:       #202C33;
+    --wa-text:         #E9EDEF;
+    --wa-text-muted:   #8696A0;
+    --wa-tick:         #53BDEB;
+    --wa-divider:      #2A3942;
+    --wa-input:        #2A3942;
+    --wa-icon:         #AEBAC1;
+
+    --accent-amber:    #F39C12;
+    --accent-red:      #E74C3C;
+    --accent-blue:     #3498DB;
+
+    --font-display: 'Sora', sans-serif;
+    --font-body:    'DM Sans', sans-serif;
+    --font-mono:    'Space Mono', monospace;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--wa-chat-bg);
+    color: var(--wa-text);
+    font-family: var(--font-body);
+    overflow-x: hidden;
+  }
+
+  /* ══════════════════════════════════
+     SCROLLBAR
+  ══════════════════════════════════ */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--wa-panel); }
+  ::-webkit-scrollbar-thumb { background: var(--wa-dark-green); border-radius: 3px; }
+
+  /* ══════════════════════════════════
+     NOISE TEXTURE OVERLAY
+  ══════════════════════════════════ */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.4;
+  }
+
+  /* ══════════════════════════════════
+     NAV — WhatsApp Header Style
+  ══════════════════════════════════ */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: var(--wa-panel-header);
+    border-bottom: 1px solid var(--wa-divider);
+    padding: 0 2rem;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    backdrop-filter: blur(12px);
+  }
+
+  .nav-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+  }
+
+  .nav-brand .wa-icon {
+    width: 36px; height: 36px;
+    background: var(--wa-green);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+  }
+
+  .nav-brand span {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: var(--wa-text);
+    letter-spacing: -0.02em;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--wa-text-muted);
+    text-decoration: none;
+    font-size: 0.875rem;
+    font-weight: 500;
+    transition: color 0.2s;
+    letter-spacing: 0.01em;
+  }
+  .nav-links a:hover { color: var(--wa-green); }
+
+  .nav-cta {
+    background: var(--wa-green);
+    color: #000 !important;
+    padding: 0.4rem 1.1rem;
+    border-radius: 20px;
+    font-weight: 700 !important;
+  }
+
+  /* ══════════════════════════════════
+     HERO
+  ══════════════════════════════════ */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 80px 5% 0;
+    gap: 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Animated background grid */
+  .hero::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(37,211,102,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(37,211,102,0.04) 1px, transparent 1px);
+    background-size: 50px 50px;
+    animation: gridPan 20s linear infinite;
+    pointer-events: none;
+  }
+
+  @keyframes gridPan {
+    0% { background-position: 0 0; }
+    100% { background-position: 50px 50px; }
+  }
+
+  .hero-left { position: relative; z-index: 1; }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(37,211,102,0.1);
+    border: 1px solid rgba(37,211,102,0.3);
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--wa-green);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    animation: fadeSlideUp 0.6s ease forwards;
+  }
+
+  .hero-badge::before {
+    content: '';
+    width: 7px; height: 7px;
+    background: var(--wa-green);
+    border-radius: 50%;
+    animation: pulse 2s ease infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(1.4); }
+  }
+
+  .hero h1 {
+    font-family: var(--font-display);
+    font-size: clamp(2.8rem, 5vw, 4.2rem);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.04em;
+    margin-bottom: 1.25rem;
+    animation: fadeSlideUp 0.6s 0.1s ease both;
+  }
+
+  .hero h1 .green { color: var(--wa-green); }
+  .hero h1 .dim { color: var(--wa-text-muted); }
+
+  .hero-sub {
+    font-size: 1.1rem;
+    color: var(--wa-text-muted);
+    line-height: 1.65;
+    max-width: 480px;
+    margin-bottom: 2.5rem;
+    animation: fadeSlideUp 0.6s 0.2s ease both;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    animation: fadeSlideUp 0.6s 0.3s ease both;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--wa-green);
+    color: #000;
+    font-weight: 700;
+    font-size: 0.95rem;
+    padding: 0.8rem 1.8rem;
+    border-radius: 30px;
+    text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 0 30px rgba(37,211,102,0.3);
+  }
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 50px rgba(37,211,102,0.5);
+  }
+
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: transparent;
+    color: var(--wa-text);
+    font-weight: 600;
+    font-size: 0.95rem;
+    padding: 0.8rem 1.8rem;
+    border-radius: 30px;
+    text-decoration: none;
+    border: 1px solid var(--wa-divider);
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .btn-secondary:hover { border-color: var(--wa-green); color: var(--wa-green); }
+
+  .hero-tags {
+    display: flex;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+    margin-top: 2rem;
+    animation: fadeSlideUp 0.6s 0.4s ease both;
+  }
+
+  .tag {
+    background: var(--wa-panel-header);
+    border: 1px solid var(--wa-divider);
+    color: var(--wa-text-muted);
+    font-size: 0.75rem;
+    padding: 4px 12px;
+    border-radius: 12px;
+    font-family: var(--font-mono);
+  }
+
+  /* Hero Right — Phone mockup */
+  .hero-right {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    justify-content: center;
+    animation: fadeSlideUp 0.6s 0.2s ease both;
+  }
+
+  .phone-wrap {
+    position: relative;
+    filter: drop-shadow(0 40px 80px rgba(0,0,0,0.6));
+  }
+
+  .phone-shell {
+    width: 280px;
+    background: #1A1A2E;
+    border-radius: 40px;
+    border: 2px solid #333;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .phone-notch {
+    height: 28px;
+    background: #0D0D1A;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .phone-notch-bar {
+    width: 80px;
+    height: 6px;
+    background: #333;
+    border-radius: 3px;
+  }
+
+  .wa-chat-screen {
+    background: var(--wa-chat-bg);
+    min-height: 520px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .wa-chat-header {
+    background: var(--wa-panel-header);
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-bottom: 1px solid var(--wa-divider);
+  }
+
+  .wa-chat-header .avatar {
+    width: 36px; height: 36px;
+    background: linear-gradient(135deg, var(--wa-teal), var(--wa-dark-green));
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 700;
+    color: white;
+    flex-shrink: 0;
+  }
+
+  .wa-chat-header-info h4 {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--wa-text);
+  }
+
+  .wa-chat-header-info p {
+    font-size: 0.7rem;
+    color: var(--wa-green);
+  }
+
+  .wa-messages {
+    flex: 1;
+    padding: 12px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    overflow: hidden;
+  }
+
+  .wa-date-divider {
+    text-align: center;
+    font-size: 0.65rem;
+    color: var(--wa-text-muted);
+    background: rgba(11,20,26,0.8);
+    padding: 3px 10px;
+    border-radius: 6px;
+    align-self: center;
+    margin: 4px 0;
+  }
+
+  .msg {
+    max-width: 82%;
+    padding: 7px 10px 14px;
+    border-radius: 8px;
+    position: relative;
+    font-size: 0.78rem;
+    line-height: 1.4;
+    animation: msgPop 0.3s ease both;
+  }
+
+  @keyframes msgPop {
+    from { transform: scale(0.92) translateY(5px); opacity: 0; }
+    to { transform: scale(1) translateY(0); opacity: 1; }
+  }
+
+  .msg-out {
+    background: var(--wa-msg-out);
+    color: var(--wa-text);
+    align-self: flex-end;
+    border-radius: 8px 0px 8px 8px;
+  }
+
+  .msg-in {
+    background: var(--wa-msg-in);
+    color: var(--wa-text);
+    align-self: flex-start;
+    border-radius: 0px 8px 8px 8px;
+  }
+
+  .msg-time {
+    position: absolute;
+    bottom: 3px;
+    right: 8px;
+    font-size: 0.58rem;
+    color: var(--wa-text-muted);
+    display: flex;
+    align-items: center;
+    gap: 3px;
+  }
+
+  .msg-ticks { color: var(--wa-tick); font-size: 0.7rem; }
+
+  .msg-image {
+    width: 100%;
+    height: 100px;
+    border-radius: 6px;
+    object-fit: cover;
+    margin-bottom: 4px;
+    background: linear-gradient(135deg, #1a3a2a, #0d2418);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+  }
+
+  .wa-input-bar {
+    background: var(--wa-panel-header);
+    padding: 8px 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border-top: 1px solid var(--wa-divider);
+  }
+
+  .wa-input-field {
+    flex: 1;
+    background: var(--wa-input);
+    border-radius: 20px;
+    padding: 7px 14px;
+    font-size: 0.75rem;
+    color: var(--wa-text-muted);
+    border: none;
+  }
+
+  .wa-send-btn {
+    width: 32px; height: 32px;
+    background: var(--wa-green);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px;
+  }
+
+  /* Floating badges on phone */
+  .phone-badge {
+    position: absolute;
+    background: var(--wa-panel-header);
+    border: 1px solid var(--wa-divider);
+    border-radius: 12px;
+    padding: 8px 14px;
+    font-size: 0.72rem;
+    color: var(--wa-text);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+    animation: float 3s ease-in-out infinite;
+  }
+
+  .badge-1 { top: 40px; right: -140px; animation-delay: 0s; }
+  .badge-2 { bottom: 120px; left: -155px; animation-delay: 1s; }
+  .badge-3 { bottom: 200px; right: -150px; animation-delay: 2s; }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+  }
+
+  .badge-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  @keyframes fadeSlideUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ══════════════════════════════════
+     SECTION COMMONS
+  ══════════════════════════════════ */
+  section {
+    padding: 6rem 5%;
+  }
+
+  .section-label {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--wa-green);
+    margin-bottom: 0.75rem;
+  }
+
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 3.5vw, 2.8rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    margin-bottom: 1rem;
+    color: var(--wa-text);
+  }
+
+  .section-sub {
+    font-size: 1.05rem;
+    color: var(--wa-text-muted);
+    line-height: 1.7;
+    max-width: 520px;
+  }
+
+  /* ══════════════════════════════════
+     STATS BAR
+  ══════════════════════════════════ */
+  .stats-bar {
+    background: var(--wa-panel-header);
+    border-top: 1px solid var(--wa-divider);
+    border-bottom: 1px solid var(--wa-divider);
+    padding: 2rem 5%;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+  }
+
+  .stat-item {
+    text-align: center;
+  }
+
+  .stat-num {
+    font-family: var(--font-display);
+    font-size: 2.4rem;
+    font-weight: 800;
+    color: var(--wa-green);
+    letter-spacing: -0.04em;
+    line-height: 1;
+    margin-bottom: 0.25rem;
+  }
+
+  .stat-label {
+    font-size: 0.8rem;
+    color: var(--wa-text-muted);
+    font-weight: 500;
+  }
+
+  /* ══════════════════════════════════
+     PROBLEM SECTION
+  ══════════════════════════════════ */
+  .problem-section {
+    background: var(--wa-panel);
+  }
+
+  .problem-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin-top: 3rem;
+  }
+
+  .problem-card {
+    background: var(--wa-panel-header);
+    border: 1px solid var(--wa-divider);
+    border-radius: 16px;
+    padding: 1.8rem;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+
+  .problem-card:hover {
+    border-color: rgba(231,76,60,0.5);
+    transform: translateY(-4px);
+  }
+
+  .problem-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px; height: 100%;
+    background: var(--accent-red);
+  }
+
+  .problem-icon {
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+  }
+
+  .problem-card h3 {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    color: var(--wa-text);
+  }
+
+  .problem-card p {
+    font-size: 0.875rem;
+    color: var(--wa-text-muted);
+    line-height: 1.6;
+  }
+
+  .problem-stat {
+    font-family: var(--font-mono);
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--accent-red);
+    margin-top: 1rem;
+    display: block;
+  }
+
+  /* ══════════════════════════════════
+     SOLUTION / HOW IT WORKS
+  ══════════════════════════════════ */
+  .how-section { background: var(--wa-chat-bg); }
+
+  .how-layout {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 5rem;
+    align-items: start;
+    margin-top: 4rem;
+  }
+
+  .steps-list { display: flex; flex-direction: column; gap: 0; }
+
+  .step-item {
+    display: flex;
+    gap: 1.2rem;
+    padding: 1.5rem 0;
+    border-bottom: 1px solid var(--wa-divider);
+    cursor: pointer;
+    transition: background 0.2s;
+    position: relative;
+  }
+
+  .step-item:last-child { border-bottom: none; }
+
+  .step-item.active .step-num {
+    background: var(--wa-green);
+    color: #000;
+  }
+
+  .step-item.active .step-title { color: var(--wa-green); }
+
+  .step-num {
+    width: 38px; height: 38px;
+    border-radius: 50%;
+    background: var(--wa-panel-header);
+    border: 2px solid var(--wa-divider);
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--wa-text-muted);
+    flex-shrink: 0;
+    transition: all 0.3s;
+  }
+
+  .step-content { flex: 1; }
+
+  .step-title {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--wa-text);
+    margin-bottom: 0.3rem;
+    transition: color 0.3s;
+  }
+
+  .step-desc {
+    font-size: 0.875rem;
+    color: var(--wa-text-muted);
+    line-height: 1.6;
+  }
+
+  .step-emoji { font-size: 1.2rem; }
+
+  /* Step visual panel */
+  .step-visual {
+    position: sticky;
+    top: 100px;
+  }
+
+  .visual-card {
+    background: var(--wa-panel-header);
+    border: 1px solid var(--wa-divider);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.5);
+  }
+
+  .visual-card-header {
+    background: var(--wa-panel);
+    padding: 14px 18px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-bottom: 1px solid var(--wa-divider);
+  }
+
+  .visual-card-header span {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--wa-text-muted);
+  }
+
+  .status-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  .status-dot.green { background: var(--wa-green); }
+
+  .visual-content {
+    padding: 1.5rem;
+    min-height: 280px;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .flow-arrow {
+    color: var(--wa-green);
+    text-align: center;
+    font-size: 1.2rem;
+  }
+
+  .flow-box {
+    background: var(--wa-panel);
+    border: 1px solid var(--wa-divider);
+    border-radius: 10px;
+    padding: 12px 16px;
+    font-size: 0.82rem;
+    color: var(--wa-text);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .flow-box.highlight {
+    border-color: var(--wa-green);
+    background: rgba(37,211,102,0.08);
+  }
+
+  .flow-box .icon { font-size: 1.1rem; flex-shrink: 0; }
+
+  /* ══════════════════════════════════
+     SYSTEM MAP (Before / After)
+  ══════════════════════════════════ */
+  .map-section { background: var(--wa-panel); }
+
+  .map-tabs {
+    display: flex;
+    gap: 0;
+    background: var(--wa-panel-header);
+    border: 1px solid var(--wa-divider);
+    border-radius: 10px;
+    padding: 4px;
+    width: fit-content;
+    margin-bottom: 3rem;
+  }
+
+  .map-tab {
+    padding: 8px 24px;
+    border-radius: 8px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    color: var(--wa-text-muted);
+    border: none;
+    background: transparent;
+  }
+
+  .map-tab.active {
+    background: var(--wa-green);
+    color: #000;
+  }
+
+  .map-panel { display: none; }
+  .map-panel.active { display: block; }
+
+  .flow-diagram {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    overflow-x: auto;
+    padding-bottom: 1rem;
+    margin-bottom: 2rem;
+  }
+
+  .flow-node {
+    flex-shrink: 0;
+    min-width: 130px;
+    background: var(--wa-panel-header);
+    border: 1px solid var(--wa-divider);
+    border-radius: 12px;
+    padding: 14px 16px;
+    text-align: center;
+    position: relative;
+  }
+
+  .flow-node.broken { border-color: rgba(231,76,60,0.4); }
+  .flow-node.ok { border-color: rgba(37,211,102,0.4); }
+
+  .flow-node-icon { font-size: 1.6rem; margin-bottom: 6px; }
+
+  .flow-node-title {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--wa-text);
+    margin-bottom: 3px;
+  }
+
+  .flow-node-sub {
+    font-size: 0.65rem;
+    color: var(--wa-text-muted);
+    line-height: 1.4;
+  }
+
+  .flow-node-badge {
+    position: absolute;
+    top: -8px; right: -8px;
+    background: var(--accent-red);
+    color: white;
+    font-size: 0.55rem;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 8px;
+  }
+
+  .flow-node-badge.ok {
+    background: var(--wa-green);
+    color: #000;
+  }
+
+  .flow-connector {
+    flex-shrink: 0;
+    width: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--wa-text-muted);
+    font-size: 1.2rem;
+    position: relative;
+  }
+
+  .flow-connector.broken::after {
+    content: '✕';
+    position: absolute;
+    top: -14px;
+    font-size: 0.6rem;
+    color: var(--accent-red);
+  }
+
+  .compare-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+  }
+
+  .compare-col h4 {
+    font-size: 0.85rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .compare-col.before h4 { color: var(--accent-red); }
+  .compare-col.after h4 { color: var(--wa-green); }
+
+  .compare-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--wa-divider);
+    font-size: 0.875rem;
+    color: var(--wa-text-muted);
+    line-height: 1.5;
+  }
+
+  .compare-item:last-child { border-bottom: none; }
+  .compare-item .ci-icon { flex-shrink: 0; font-size: 0.9rem; }
+
+  .compare-col.after .compare-item { color: var(--wa-text); }
+
+  /* ══════════════════════════════════
+     TECH STACK
+  ══════════════════════════════════ */
+  .tech-section { background: var(--wa-chat-bg); }
+
+  .tech-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+
+  .tech-card {
+    background: var(--wa-panel-header);
+    border: 1px solid var(--wa-divider);
+    border-radius: 16px;
+    padding: 2rem;
+    transition: transform 0.3s, border-color 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .tech-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--wa-green);
+  }
+
+  .tech-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 70% 20%, rgba(37,211,102,0.05), transparent 60%);
+    pointer-events: none;
+  }
+
+  .tech-logo {
+    width: 50px; height: 50px;
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem;
+    margin-bottom: 1.2rem;
+  }
+
+  .tech-card h3 {
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+    color: var(--wa-text);
+  }
+
+  .tech-role {
+    font-size: 0.75rem;
+    color: var(--wa-green);
+    font-weight: 600;
+    font-family: var(--font-mono);
+    margin-bottom: 1rem;
+    letter-spacing: 0.05em;
+  }
+
+  .tech-features {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .tech-features li {
+    font-size: 0.82rem;
+    color: var(--wa-text-muted);
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    line-height: 1.5;
+  }
+
+  .tech-features li::before {
+    content: '→';
+    color: var(--wa-green);
+    flex-shrink: 0;
+  }
+
+  /* ══════════════════════════════════
+     PROTOTYPE SECTION
+  ══════════════════════════════════ */
+  .proto-section {
+    background: var(--wa-panel);
+    padding: 6rem 5%;
+  }
+
+  .proto-header {
+    text-align: center;
+    margin-bottom: 4rem;
+  }
+
+  .proto-header .section-label { justify-content: center; display: flex; }
+
+  .proto-frames {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+  }
+
+  .proto-frame {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .frame-label {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    color: var(--wa-text-muted);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-align: center;
+  }
+
+  .frame-number {
+    width: 22px; height: 22px;
+    background: var(--wa-green);
+    border-radius: 50%;
+    font-size: 0.65rem;
+    font-weight: 700;
+    color: #000;
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-mono);
+  }
+
+  .frame-phone {
+    width: 180px;
+    background: #0D0D18;
+    border-radius: 28px;
+    border: 2px solid #2A2A3A;
+    overflow: hidden;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+
+  .frame-phone:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 30px 70px rgba(0,0,0,0.7), 0 0 30px rgba(37,211,102,0.15);
+  }
+
+  .frame-notch {
+    height: 18px;
+    background: #0D0D18;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .frame-notch-bar {
+    width: 50px; height: 4px;
+    background: #333; border-radius: 2px;
+  }
+
+  /* ── Frame screens ── */
+  .f-screen {
+    background: var(--wa-chat-bg);
+    padding: 0;
+    min-height: 360px;
+    font-size: 0.65rem;
+    overflow: hidden;
+  }
+
+  /* Frame 1 — Citizen Opens Chat */
+  .f1-header {
+    background: var(--wa-panel-header);
+    padding: 8px 10px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    border-bottom: 1px solid var(--wa-divider);
+  }
+
+  .f1-av {
+    width: 28px; height: 28px;
+    background: linear-gradient(135deg, #075E54, #25D366);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px;
+    flex-shrink: 0;
+  }
+
+  .f1-info h5 { font-size: 0.68rem; color: var(--wa-text); font-weight: 600; }
+  .f1-info p  { font-size: 0.58rem; color: var(--wa-green); }
+
+  .f1-msgs {
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    flex: 1;
+  }
+
+  .f1-bubble-in {
+    background: var(--wa-msg-in);
+    border-radius: 0 6px 6px 6px;
+    padding: 5px 8px 12px;
+    max-width: 85%;
+    align-self: flex-start;
+    color: var(--wa-text);
+    position: relative;
+    font-size: 0.63rem;
+    line-height: 1.4;
+  }
+
+  .f1-bubble-out {
+    background: var(--wa-msg-out);
+    border-radius: 6px 0 6px 6px;
+    padding: 5px 8px 12px;
+    max-width: 85%;
+    align-self: flex-end;
+    color: var(--wa-text);
+    position: relative;
+    font-size: 0.63rem;
+    line-height: 1.4;
+  }
+
+  .f1-time {
+    position: absolute;
+    bottom: 2px; right: 6px;
+    font-size: 0.5rem;
+    color: var(--wa-text-muted);
+  }
+
+  .f1-ticks { color: var(--wa-tick); }
+
+  .f1-img {
+    width: 100%;
+    height: 65px;
+    background: linear-gradient(135deg, #1a3a1a, #0d2410);
+    border-radius: 5px;
+    margin-bottom: 3px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .f1-img::after {
+    content: '📍 Location attached';
+    position: absolute;
+    bottom: 4px; left: 6px;
+    font-size: 0.45rem;
+    color: rgba(255,255,255,0.7);
+    background: rgba(0,0,0,0.5);
+    padding: 2px 6px;
+    border-radius: 6px;
+  }
+
+  .f1-input {
+    background: var(--wa-panel-header);
+    padding: 6px 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    border-top: 1px solid var(--wa-divider);
+  }
+
+  .f1-field {
+    flex: 1;
+    background: var(--wa-input);
+    border-radius: 14px;
+    padding: 5px 10px;
+    font-size: 0.58rem;
+    color: var(--wa-text-muted);
+  }
+
+  .f1-send {
+    width: 24px; height: 24px;
+    background: var(--wa-green);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 10px;
+  }
+
+  /* Frame 2 — AI Processing */
+  .f2-screen {
+    background: var(--wa-chat-bg);
+    min-height: 360px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .f2-header {
+    background: var(--wa-panel-header);
+    padding: 8px 10px;
+    display: flex; align-items: center; gap: 7px;
+    border-bottom: 1px solid var(--wa-divider);
+  }
+
+  .f2-ai-av {
+    width: 28px; height: 28px;
+    background: linear-gradient(135deg, #1a3a6a, #3498db);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px;
+    flex-shrink: 0;
+  }
+
+  .f2-msgs {
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    flex: 1;
+  }
+
+  .f2-processing {
+    background: var(--wa-panel-header);
+    border: 1px solid var(--wa-divider);
+    border-radius: 10px;
+    padding: 10px;
+    margin: 4px 0;
+  }
+
+  .f2-processing-title {
+    font-size: 0.62rem;
+    color: var(--wa-green);
+    font-weight: 700;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .spinner {
+    width: 8px; height: 8px;
+    border: 1.5px solid var(--wa-green);
+    border-top-color: transparent;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    flex-shrink: 0;
+  }
+
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .f2-step {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 0;
+    font-size: 0.58rem;
+    color: var(--wa-text-muted);
+  }
+
+  .f2-step.done { color: var(--wa-green); }
+  .f2-step.active { color: var(--wa-text); }
+
+  .f2-check { font-size: 0.6rem; }
+
+  /* Frame 3 — Ticket Filed */
+  .f3-ticket {
+    background: var(--wa-panel-header);
+    border: 1px solid rgba(37,211,102,0.3);
+    border-radius: 10px;
+    padding: 10px;
+    margin: 6px 0;
+    align-self: flex-start;
+    max-width: 90%;
+  }
+
+  .f3-ticket-header {
+    font-size: 0.62rem;
+    font-weight: 700;
+    color: var(--wa-green);
+    margin-bottom: 6px;
+    display: flex; align-items: center; gap: 5px;
+  }
+
+  .f3-ticket-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.56rem;
+    padding: 2px 0;
+    border-bottom: 1px solid var(--wa-divider);
+    gap: 10px;
+  }
+
+  .f3-ticket-row:last-child { border-bottom: none; }
+  .f3-ticket-label { color: var(--wa-text-muted); }
+  .f3-ticket-val { color: var(--wa-text); font-weight: 600; text-align: right; }
+
+  .f3-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    background: rgba(37,211,102,0.15);
+    border: 1px solid rgba(37,211,102,0.4);
+    color: var(--wa-green);
+    border-radius: 8px;
+    padding: 2px 7px;
+    font-size: 0.52rem;
+    font-weight: 700;
+  }
+
+  /* Frame 4 — Resolution */
+  .f4-resolved {
+    background: rgba(37,211,102,0.08);
+    border: 1px solid rgba(37,211,102,0.3);
+    border-radius: 10px;
+    padding: 10px;
+    margin: 6px 0;
+    align-self: flex-start;
+    max-width: 90%;
+  }
+
+  .f4-resolved-header {
+    font-size: 0.65rem;
+    font-weight: 700;
+    color: var(--wa-green);
+    margin-bottom: 6px;
+    display: flex; align-items: center; gap: 5px;
+  }
+
+  .f4-photo {
+    width: 100%;
+    height: 60px;
+    background: linear-gradient(135deg, #0a2a18, #1a4a28);
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem;
+    margin-bottom: 5px;
+  }
+
+  .f4-text {
+    font-size: 0.58rem;
+    color: var(--wa-text);
+    line-height: 1.5;
+    margin-bottom: 5px;
+  }
+
+  .f4-rating {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+    font-size: 0.55rem;
+    color: var(--wa-text-muted);
+  }
+
+  /* Connecting arrows between frames */
+  .frame-connector {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-top: 4rem;
+    color: var(--wa-green);
+    font-size: 1.4rem;
+  }
+
+  /* Full interactive demo */
+  .demo-container {
+    background: var(--wa-panel-header);
+    border: 1px solid var(--wa-divider);
+    border-radius: 20px;
+    overflow: hidden;
+    max-width: 420px;
+    margin: 4rem auto 0;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.6);
+  }
+
+  .demo-header {
+    background: var(--wa-teal);
+    padding: 14px 18px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .demo-avatar {
+    width: 40px; height: 40px;
+    background: rgba(255,255,255,0.2);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+  }
+
+  .demo-info h3 {
+    font-size: 1rem;
+    font-weight: 700;
+    color: white;
+  }
+
+  .demo-info p {
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.7);
+  }
+
+  .demo-chat {
+    background: var(--wa-chat-bg);
+    padding: 1rem;
+    min-height: 300px;
+    max-height: 300px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .demo-date {
+    text-align: center;
+    font-size: 0.7rem;
+    color: var(--wa-text-muted);
+    background: rgba(11,20,26,0.7);
+    padding: 3px 12px;
+    border-radius: 8px;
+    align-self: center;
+  }
+
+  .demo-msg-in {
+    max-width: 75%;
+    background: var(--wa-msg-in);
+    color: var(--wa-text);
+    padding: 8px 12px 16px;
+    border-radius: 0 10px 10px 10px;
+    font-size: 0.82rem;
+    line-height: 1.5;
+    position: relative;
+    align-self: flex-start;
+  }
+
+  .demo-msg-out {
+    max-width: 75%;
+    background: var(--wa-msg-out);
+    color: var(--wa-text);
+    padding: 8px 12px 16px;
+    border-radius: 10px 0 10px 10px;
+    font-size: 0.82rem;
+    line-height: 1.5;
+    position: relative;
+    align-self: flex-end;
+  }
+
+  .demo-msg-time {
+    position: absolute;
+    bottom: 3px; right: 8px;
+    font-size: 0.6rem;
+    color: var(--wa-text-muted);
+    display: flex;
+    align-items: center;
+    gap: 3px;
+  }
+
+  .demo-ticks { color: var(--wa-tick); }
+
+  .demo-typing {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+    background: var(--wa-msg-in);
+    border-radius: 0 10px 10px 10px;
+    width: fit-content;
+    align-self: flex-start;
+  }
+
+  .typing-dot {
+    width: 7px; height: 7px;
+    background: var(--wa-text-muted);
+    border-radius: 50%;
+    animation: typingBounce 1.2s ease infinite;
+  }
+  .typing-dot:nth-child(2) { animation-delay: 0.15s; }
+  .typing-dot:nth-child(3) { animation-delay: 0.3s; }
+
+  @keyframes typingBounce {
+    0%, 100% { transform: translateY(0); opacity: 0.5; }
+    50% { transform: translateY(-5px); opacity: 1; }
+  }
+
+  .demo-quick-replies {
+    padding: 10px 12px;
+    background: var(--wa-panel-header);
+    border-top: 1px solid var(--wa-divider);
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .qr-btn {
+    background: var(--wa-panel);
+    border: 1px solid var(--wa-green);
+    color: var(--wa-green);
+    border-radius: 16px;
+    padding: 5px 14px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+
+  .qr-btn:hover { background: var(--wa-green); color: #000; }
+
+  .demo-input-bar {
+    background: var(--wa-panel-header);
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-top: 1px solid var(--wa-divider);
+  }
+
+  .demo-input {
+    flex: 1;
+    background: var(--wa-input);
+    border: none;
+    border-radius: 20px;
+    padding: 8px 16px;
+    font-size: 0.82rem;
+    color: var(--wa-text);
+    outline: none;
+    font-family: var(--font-body);
+  }
+
+  .demo-input::placeholder { color: var(--wa-text-muted); }
+
+  .demo-send {
+    width: 36px; height: 36px;
+    background: var(--wa-green);
+    border: none;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    font-size: 15px;
+    transition: transform 0.2s;
+  }
+
+  .demo-send:hover { transform: scale(1.1); }
+
+  .demo-ticket {
+    background: var(--wa-panel);
+    border: 1px solid rgba(37,211,102,0.3);
+    border-radius: 10px;
+    padding: 12px;
+    font-size: 0.78rem;
+    align-self: flex-start;
+    max-width: 80%;
+  }
+
+  .demo-ticket-head {
+    color: var(--wa-green);
+    font-weight: 700;
+    margin-bottom: 8px;
+    font-size: 0.8rem;
+    display: flex; align-items: center; gap: 6px;
+  }
+
+  .demo-ticket-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 3px 0;
+    border-bottom: 1px solid var(--wa-divider);
+    gap: 12px;
+  }
+
+  .demo-ticket-row:last-child { border-bottom: none; }
+  .dtl { color: var(--wa-text-muted); font-size: 0.72rem; }
+  .dtv { color: var(--wa-text); font-weight: 600; font-size: 0.72rem; text-align: right; }
+
+  /* ══════════════════════════════════
+     IMPACT SECTION
+  ══════════════════════════════════ */
+  .impact-section { background: var(--wa-chat-bg); }
+
+  .impact-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    margin-top: 3rem;
+    align-items: center;
+  }
+
+  .impact-text .section-sub { max-width: 100%; margin-bottom: 2rem; }
+
+  .alignment-list { display: flex; flex-direction: column; gap: 0.75rem; }
+
+  .align-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    background: var(--wa-panel-header);
+    border: 1px solid var(--wa-divider);
+    border-radius: 10px;
+    font-size: 0.875rem;
+    color: var(--wa-text);
+    transition: border-color 0.3s;
+  }
+
+  .align-item:hover { border-color: var(--wa-green); }
+  .align-item-icon { font-size: 1.1rem; flex-shrink: 0; }
+
+  .roadmap {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+  }
+
+  .roadmap-item {
+    display: flex;
+    gap: 1.2rem;
+    align-items: flex-start;
+  }
+
+  .roadmap-badge {
+    background: var(--wa-panel-header);
+    border: 1px solid var(--wa-divider);
+    border-radius: 8px;
+    padding: 6px 12px;
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    font-weight: 700;
+    color: var(--wa-green);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .roadmap-content h4 {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--wa-text);
+    margin-bottom: 3px;
+  }
+
+  .roadmap-content p {
+    font-size: 0.8rem;
+    color: var(--wa-text-muted);
+    line-height: 1.5;
+  }
+
+  /* ══════════════════════════════════
+     FOOTER
+  ══════════════════════════════════ */
+  footer {
+    background: var(--wa-panel-header);
+    border-top: 1px solid var(--wa-divider);
+    padding: 2.5rem 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .footer-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1rem;
+    color: var(--wa-text);
+  }
+
+  .footer-brand .dot {
+    width: 30px; height: 30px;
+    background: var(--wa-green);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px;
+  }
+
+  .footer-meta {
+    font-size: 0.8rem;
+    color: var(--wa-text-muted);
+    text-align: center;
+  }
+
+  .footer-event {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--wa-green);
+    text-align: right;
+  }
+
+  /* ══════════════════════════════════
+     SCROLL REVEAL
+  ══════════════════════════════════ */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+
+  /* ══════════════════════════════════
+     RESPONSIVE
+  ══════════════════════════════════ */
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; padding-top: 100px; }
+    .hero-right { display: none; }
+    .problem-grid { grid-template-columns: 1fr; }
+    .how-layout { grid-template-columns: 1fr; }
+    .step-visual { display: none; }
+    .tech-grid { grid-template-columns: 1fr; }
+    .compare-grid { grid-template-columns: 1fr; }
+    .proto-frames { grid-template-columns: repeat(2, 1fr); }
+    .impact-layout { grid-template-columns: 1fr; }
+    .stats-bar { grid-template-columns: repeat(2, 1fr); }
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════ -->
+<!--  NAV                               -->
+<!-- ══════════════════════════════════ -->
+<nav>
+  <a class="nav-brand" href="#">
+    <div class="wa-icon">📱</div>
+    <span>CivicSnap.ai</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#problem">Problem</a></li>
+    <li><a href="#solution">Solution</a></li>
+    <li><a href="#system">System Map</a></li>
+    <li><a href="#tech">Tech Stack</a></li>
+    <li><a href="#prototype">Prototype</a></li>
+    <li><a href="#prototype" class="nav-cta">Try Demo</a></li>
+  </ul>
+</nav>
+
+<!-- ══════════════════════════════════ -->
+<!--  HERO                              -->
+<!-- ══════════════════════════════════ -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-badge">India Innovates 2026 · Domain 02 — Digital Democracy</div>
+    <h1>
+      Fix <span class="green">City Issues</span><br>
+      with a <span class="dim">WhatsApp</span><br>
+      <span class="green">Photo</span>
+    </h1>
+    <p class="hero-sub">
+      CivicSnap is an AI-powered civic grievance system built entirely on WhatsApp.
+      Snap a pothole, sewage overflow, or broken streetlight — our agentic AI
+      creates the complaint, files it on CPGRAMS, and sends you resolution proof.
+      No app. No login. No barriers.
+    </p>
+    <div class="hero-actions">
+      <a href="#prototype" class="btn-primary">▶ Try Live Demo</a>
+      <a href="#solution" class="btn-secondary">How It Works →</a>
+    </div>
+    <div class="hero-tags">
+      <span class="tag">WhatsApp API</span>
+      <span class="tag">Agentic AI</span>
+      <span class="tag">CPGRAMS</span>
+      <span class="tag">Bhashini</span>
+      <span class="tag">n8n</span>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="phone-wrap">
+      <!-- Floating badges -->
+      <div class="phone-badge badge-1">
+        <div class="badge-dot" style="background: var(--wa-green);"></div>
+        Ticket #CIV-2847 Filed ✓
+      </div>
+      <div class="phone-badge badge-2">
+        <div class="badge-dot" style="background: var(--accent-amber);"></div>
+        AI classified: Pothole
+      </div>
+      <div class="phone-badge badge-3">
+        <div class="badge-dot" style="background: var(--accent-blue);"></div>
+        Routed → PWD Mumbai
+      </div>
+
+      <div class="phone-shell">
+        <div class="phone-notch"><div class="phone-notch-bar"></div></div>
+        <div class="wa-chat-screen">
+          <!-- WA header -->
+          <div class="wa-chat-header">
+            <div class="avatar">CS</div>
+            <div class="wa-chat-header-info">
+              <h4>CivicSnap Bot</h4>
+              <p>● online</p>
+            </div>
+          </div>
+
+          <!-- Messages -->
+          <div class="wa-messages">
+            <div class="wa-date-divider">Today</div>
+
+            <div class="msg msg-in">
+              👋 Hello! I'm CivicSnap. Send me a photo of any civic issue and I'll file a complaint automatically!
+              <div class="msg-time">10:32 AM</div>
+            </div>
+
+            <div class="msg msg-out">
+              <div class="msg-image">🕳️</div>
+              Road has a huge pothole near my colony
+              <div class="msg-time">10:33 AM <span class="msg-ticks">✓✓</span></div>
+            </div>
+
+            <div class="msg msg-in">
+              🤖 Analysing your photo...<br><br>
+              ✅ Issue: Pothole<br>
+              📍 Location: Auto-detected<br>
+              🏛️ Routing: PWD Mumbai
+              <div class="msg-time">10:33 AM</div>
+            </div>
+
+            <div class="msg msg-in">
+              🎫 Complaint filed!<br>
+              Ticket: <b>#CIV-2847</b><br>
+              Est. Resolution: 72 hrs
+              <div class="msg-time">10:34 AM</div>
+            </div>
+          </div>
+
+          <div class="wa-input-bar">
+            <div class="wa-input-field">Type a message...</div>
+            <div class="wa-send-btn">➤</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════ -->
+<!--  STATS BAR                         -->
+<!-- ══════════════════════════════════ -->
+<div class="stats-bar">
+  <div class="stat-item reveal">
+    <div class="stat-num">500M+</div>
+    <div class="stat-label">WhatsApp Users in India</div>
+  </div>
+  <div class="stat-item reveal reveal-delay-1">
+    <div class="stat-num">22+</div>
+    <div class="stat-label">Indian Languages Supported</div>
+  </div>
+  <div class="stat-item reveal reveal-delay-2">
+    <div class="stat-num">₹0</div>
+    <div class="stat-label">Registration Cost</div>
+  </div>
+  <div class="stat-item reveal reveal-delay-3">
+    <div class="stat-num">72hr</div>
+    <div class="stat-label">Avg. Resolution Target</div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════ -->
+<!--  PROBLEM                           -->
+<!-- ══════════════════════════════════ -->
+<section class="problem-section" id="problem">
+  <div class="section-label reveal">The Problem</div>
+  <h2 class="section-title reveal">Why civic grievances<br>go <span style="color:var(--accent-red)">unresolved</span></h2>
+  <p class="section-sub reveal">India's digital governance infrastructure is world-class — but it still demands registrations, English forms, and portal navigation that 90% of citizens can't complete.</p>
+
+  <div class="problem-grid">
+    <div class="problem-card reveal">
+      <div class="problem-icon">🔐</div>
+      <h3>The Registration Wall</h3>
+      <p>Every civic portal requires account creation — email, OTP, Aadhaar verification. Most rural citizens abandon the process before filing a single complaint.</p>
+      <span class="problem-stat">85%</span>
+      <small style="color:var(--wa-text-muted); font-size:0.75rem;">Never complete a complaint filing</small>
+    </div>
+    <div class="problem-card reveal reveal-delay-1">
+      <div class="problem-icon">🌐</div>
+      <h3>The Language Barrier</h3>
+      <p>Government portals only support English or limited vernacular text input. No voice, no regional languages, no accessibility for 90% of India's population.</p>
+      <span class="problem-stat">121</span>
+      <small style="color:var(--wa-text-muted); font-size:0.75rem;">Languages spoken across India</small>
+    </div>
+    <div class="problem-card reveal reveal-delay-2">
+      <div class="problem-icon">📍</div>
+      <h3>No Auto-Location</h3>
+      <p>Citizens must manually type their address, ward number, and exact location — leading to misfiled complaints and wrong department routing.</p>
+      <span class="problem-stat">40+</span>
+      <small style="color:var(--wa-text-muted); font-size:0.75rem;">Days average resolution time</small>
+    </div>
+    <div class="problem-card reveal reveal-delay-3">
+      <div class="problem-icon">🔕</div>
+      <h3>Zero Feedback Loop</h3>
+      <p>After filing, citizens receive no confirmation, no updates, no resolution notification. The complaint disappears into a black hole of bureaucracy.</p>
+      <span class="problem-stat">1.85L</span>
+      <small style="color:var(--wa-text-muted); font-size:0.75rem;">Pending grievances on CPGRAMS (Dec 2024)</small>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════ -->
+<!--  HOW IT WORKS                      -->
+<!-- ══════════════════════════════════ -->
+<section class="how-section" id="solution">
+  <div class="section-label reveal">The Solution</div>
+  <h2 class="section-title reveal">Snap. Send. <span style="color:var(--wa-green)">Done.</span></h2>
+  <p class="section-sub reveal">Six steps from citizen photo to government resolution — all inside a single WhatsApp conversation.</p>
+
+  <div class="how-layout">
+    <div class="steps-list" id="stepsList">
+      <div class="step-item active" data-step="0" onclick="selectStep(0)">
+        <div class="step-num">01</div>
+        <div class="step-content">
+          <div class="step-title">📸 Citizen Snaps a Photo</div>
+          <div class="step-desc">Citizen photographs the issue — pothole, broken streetlight, sewage overflow, damaged road sign. No app, no setup needed.</div>
+        </div>
+      </div>
+      <div class="step-item" data-step="1" onclick="selectStep(1)">
+        <div class="step-num">02</div>
+        <div class="step-content">
+          <div class="step-title">💬 Send on WhatsApp</div>
+          <div class="step-desc">Photo is sent to the CivicSnap WhatsApp number. Works in any Indian language — text, voice note, or just the photo alone.</div>
+        </div>
+      </div>
+      <div class="step-item" data-step="2" onclick="selectStep(2)">
+        <div class="step-num">03</div>
+        <div class="step-content">
+          <div class="step-title">🤖 AI Reads & Classifies</div>
+          <div class="step-desc">Agentic AI identifies the issue type, extracts GPS location from image metadata, and drafts a formal government-compliant complaint text.</div>
+        </div>
+      </div>
+      <div class="step-item" data-step="3" onclick="selectStep(3)">
+        <div class="step-num">04</div>
+        <div class="step-content">
+          <div class="step-title">🏛️ Auto-Filed to CPGRAMS</div>
+          <div class="step-desc">n8n workflow auto-files the complaint on CPGRAMS, routes to the correct department (PWD, MCD, BMC), and generates a tracking ticket ID.</div>
+        </div>
+      </div>
+      <div class="step-item" data-step="4" onclick="selectStep(4)">
+        <div class="step-num">05</div>
+        <div class="step-content">
+          <div class="step-title">🔧 Field Worker Dispatched</div>
+          <div class="step-desc">Department receives the assignment, dispatches a field worker, resolves the issue, and uploads a resolution photo as proof of work done.</div>
+        </div>
+      </div>
+      <div class="step-item" data-step="5" onclick="selectStep(5)">
+        <div class="step-num">06</div>
+        <div class="step-content">
+          <div class="step-title">✅ Citizen Gets Confirmed</div>
+          <div class="step-desc">Citizen receives a WhatsApp message with resolution photo, ticket closure, and a rating prompt — in the same conversation thread. Loop closed.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="step-visual">
+      <div class="visual-card" id="stepVisual">
+        <div class="visual-card-header">
+          <div class="status-dot green"></div>
+          <span id="stepVisualTitle">Step 01 — Citizen Snaps Photo</span>
+        </div>
+        <div class="visual-content" id="stepVisualContent">
+          <div class="flow-box highlight">
+            <div class="icon">📸</div>
+            <div>
+              <strong>Camera captures issue</strong><br>
+              <span style="color:var(--wa-text-muted); font-size:0.78rem;">Photo + GPS metadata embedded</span>
+            </div>
+          </div>
+          <div class="flow-arrow">↓</div>
+          <div class="flow-box">
+            <div class="icon">📍</div>
+            <div>
+              <strong>Location auto-tagged</strong><br>
+              <span style="color:var(--wa-text-muted); font-size:0.78rem;">EXIF data: lat 19.0760°N, lon 72.8777°E</span>
+            </div>
+          </div>
+          <div class="flow-arrow">↓</div>
+          <div class="flow-box">
+            <div class="icon">💾</div>
+            <div>
+              <strong>Ready to send</strong><br>
+              <span style="color:var(--wa-text-muted); font-size:0.78rem;">Image queued for WhatsApp upload</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════ -->
+<!--  SYSTEM MAP                        -->
+<!-- ══════════════════════════════════ -->
+<section class="map-section" id="system">
+  <div class="section-label reveal">System Blueprint</div>
+  <h2 class="section-title reveal">Before vs <span style="color:var(--wa-green)">After</span></h2>
+  <p class="section-sub reveal">Side-by-side architecture comparison showing the transformation from broken manual process to AI-powered automation.</p>
+
+  <div class="map-tabs reveal" style="margin-top:2.5rem">
+    <button class="map-tab active" onclick="switchMap('before')">❌ Before (Current)</button>
+    <button class="map-tab" onclick="switchMap('after')">✅ After (CivicSnap)</button>
+  </div>
+
+  <!-- BEFORE -->
+  <div class="map-panel active" id="map-before">
+    <div class="flow-diagram">
+      <div class="flow-node broken">
+        <div class="flow-node-icon">👤</div>
+        <div class="flow-node-title">Citizen</div>
+        <div class="flow-node-sub">Spots issue</div>
+      </div>
+      <div class="flow-connector broken">→</div>
+      <div class="flow-node broken">
+        <div class="flow-node-badge">Pain</div>
+        <div class="flow-node-icon">🔍</div>
+        <div class="flow-node-title">Search Portal</div>
+        <div class="flow-node-sub">MyGov / Sewa Mitra</div>
+      </div>
+      <div class="flow-connector broken">→</div>
+      <div class="flow-node broken">
+        <div class="flow-node-badge">Drop-off</div>
+        <div class="flow-node-icon">🔐</div>
+        <div class="flow-node-title">Register</div>
+        <div class="flow-node-sub">Email / OTP / Aadhaar</div>
+      </div>
+      <div class="flow-connector broken">→</div>
+      <div class="flow-node broken">
+        <div class="flow-node-badge">Barrier</div>
+        <div class="flow-node-icon">📝</div>
+        <div class="flow-node-title">Fill Form</div>
+        <div class="flow-node-sub">English only, many fields</div>
+      </div>
+      <div class="flow-connector broken">→</div>
+      <div class="flow-node broken">
+        <div class="flow-node-icon">🕳️</div>
+        <div class="flow-node-title">Submit</div>
+        <div class="flow-node-sub">No tracking, no updates</div>
+      </div>
+      <div class="flow-connector">→</div>
+      <div class="flow-node broken">
+        <div class="flow-node-badge">Fail</div>
+        <div class="flow-node-icon">🔕</div>
+        <div class="flow-node-title">Forgotten</div>
+        <div class="flow-node-sub">No closure notification</div>
+      </div>
+    </div>
+
+    <div class="compare-grid">
+      <div class="compare-col before">
+        <h4>❌ Current Friction Points</h4>
+        <div class="compare-item"><span class="ci-icon">🔐</span>Mandatory account registration before any action</div>
+        <div class="compare-item"><span class="ci-icon">🌐</span>English-only forms, no regional language support</div>
+        <div class="compare-item"><span class="ci-icon">📍</span>Manual address and location entry — error-prone</div>
+        <div class="compare-item"><span class="ci-icon">📂</span>Manual routing by officer — days of delay</div>
+        <div class="compare-item"><span class="ci-icon">🔕</span>Zero confirmation or closure notification to citizen</div>
+        <div class="compare-item"><span class="ci-icon">📱</span>No mobile-first or WhatsApp-native interface</div>
+      </div>
+      <div class="compare-col after">
+        <h4>✅ CivicSnap Solution</h4>
+        <div class="compare-item"><span class="ci-icon">💬</span>Zero registration — just message the WhatsApp number</div>
+        <div class="compare-item"><span class="ci-icon">🗣️</span>Any Indian language via Bhashini — voice or text</div>
+        <div class="compare-item"><span class="ci-icon">📸</span>Auto GPS from photo EXIF + AI location extraction</div>
+        <div class="compare-item"><span class="ci-icon">🤖</span>AI auto-routes to correct department in seconds</div>
+        <div class="compare-item"><span class="ci-icon">✅</span>WhatsApp confirmation at every step with photo proof</div>
+        <div class="compare-item"><span class="ci-icon">📲</span>WhatsApp-native — 500M+ Indians already use it daily</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- AFTER -->
+  <div class="map-panel" id="map-after">
+    <div class="flow-diagram">
+      <div class="flow-node ok">
+        <div class="flow-node-icon">📸</div>
+        <div class="flow-node-title">Snap Photo</div>
+        <div class="flow-node-sub">Any issue, anywhere</div>
+      </div>
+      <div class="flow-connector">→</div>
+      <div class="flow-node ok">
+        <div class="flow-node-badge ok">Instant</div>
+        <div class="flow-node-icon">💬</div>
+        <div class="flow-node-title">WhatsApp</div>
+        <div class="flow-node-sub">Send to CivicSnap number</div>
+      </div>
+      <div class="flow-connector">→</div>
+      <div class="flow-node ok">
+        <div class="flow-node-icon">🤖</div>
+        <div class="flow-node-title">AI Classifies</div>
+        <div class="flow-node-sub">Issue type + GPS extract</div>
+      </div>
+      <div class="flow-connector">→</div>
+      <div class="flow-node ok">
+        <div class="flow-node-icon">🏛️</div>
+        <div class="flow-node-title">CPGRAMS Filed</div>
+        <div class="flow-node-sub">Ticket ID generated</div>
+      </div>
+      <div class="flow-connector">→</div>
+      <div class="flow-node ok">
+        <div class="flow-node-icon">🔧</div>
+        <div class="flow-node-title">Field Fix</div>
+        <div class="flow-node-sub">Worker dispatched</div>
+      </div>
+      <div class="flow-connector">→</div>
+      <div class="flow-node ok">
+        <div class="flow-node-badge ok">Closed</div>
+        <div class="flow-node-icon">✅</div>
+        <div class="flow-node-title">WA Closure</div>
+        <div class="flow-node-sub">Photo proof sent back</div>
+      </div>
+    </div>
+
+    <div style="background: rgba(37,211,102,0.08); border: 1px solid rgba(37,211,102,0.3); border-radius:12px; padding: 1.2rem 1.5rem; display:flex; align-items:center; gap:1rem; margin-top:1rem;">
+      <div style="font-size:1.4rem">🔄</div>
+      <div>
+        <div style="font-size:0.875rem; font-weight:700; color:var(--wa-green); margin-bottom:3px;">Full Closure Loop</div>
+        <div style="font-size:0.82rem; color:var(--wa-text-muted);">After resolution, CivicSnap automatically sends the citizen a WhatsApp message with before/after photos, ticket ID closure, and an optional star rating — completing the feedback loop no portal has ever provided.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════ -->
+<!--  TECH STACK                        -->
+<!-- ══════════════════════════════════ -->
+<section class="tech-section" id="tech">
+  <div class="section-label reveal">Tech Stack</div>
+  <h2 class="section-title reveal">Three layers.<br><span style="color:var(--wa-green)">Zero code barriers.</span></h2>
+  <p class="section-sub reveal">Every component is production-ready, battle-tested, and builds on India's existing national digital infrastructure.</p>
+
+  <div class="tech-grid">
+    <div class="tech-card reveal">
+      <div class="tech-logo" style="background: rgba(37,211,102,0.15);">💬</div>
+      <h3>WhatsApp Business API</h3>
+      <div class="tech-role">// THE FRONT DOOR</div>
+      <ul class="tech-features">
+        <li>Citizen-facing interface — zero app download required</li>
+        <li>Accepts voice notes, photos, text in any language</li>
+        <li>500M+ Indian users already on the platform daily</li>
+        <li>Handles multilingual input via Bhashini pipeline</li>
+        <li>Conversation-thread based ticket tracking</li>
+      </ul>
+    </div>
+
+    <div class="tech-card reveal reveal-delay-1">
+      <div class="tech-logo" style="background: rgba(52,152,219,0.15);">🤖</div>
+      <h3>Agentic AI + n8n</h3>
+      <div class="tech-role">// THE BRAIN</div>
+      <ul class="tech-features">
+        <li>Classifies issue type: pothole, sewage, streetlight, etc.</li>
+        <li>Extracts GPS coordinates from photo EXIF data</li>
+        <li>Generates formal, government-compliant complaint text</li>
+        <li>n8n visual workflow routes to correct department API</li>
+        <li>Open-source, self-hostable, government-grade reliability</li>
+      </ul>
+    </div>
+
+    <div class="tech-card reveal reveal-delay-2">
+      <div class="tech-logo" style="background: rgba(243,156,18,0.15);">🏛️</div>
+      <h3>CPGRAMS + Bhashini</h3>
+      <div class="tech-role">// THE GOVERNMENT BRIDGE</div>
+      <ul class="tech-features">
+        <li>Auto-files complaint on CPGRAMS with full metadata</li>
+        <li>Generates ticket ID and pulls resolution status live</li>
+        <li>Bhashini: 1,600+ AI models for 35+ Indian languages</li>
+        <li>Free government APIs — zero integration cost</li>
+        <li>Closure status auto-synced back to WhatsApp thread</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════ -->
+<!--  PROTOTYPE FRAMES                  -->
+<!-- ══════════════════════════════════ -->
+<section class="proto-section" id="prototype">
+  <div class="proto-header">
+    <div class="section-label">Interactive Prototype</div>
+    <h2 class="section-title" style="text-align:center">WhatsApp UI <span style="color:var(--wa-green)">Screens</span></h2>
+    <p class="section-sub" style="margin:0 auto; text-align:center">Four key screens from the CivicSnap WhatsApp flow — from initial photo send to resolution confirmation.</p>
+  </div>
+
+  <!-- 4 phone frames -->
+  <div class="proto-frames">
+
+    <!-- Frame 1 -->
+    <div class="proto-frame reveal">
+      <div style="display:flex; align-items:center; gap:8px;">
+        <div class="frame-number">1</div>
+        <div class="frame-label">Citizen Sends Photo</div>
+      </div>
+      <div class="frame-phone">
+        <div class="frame-notch"><div class="frame-notch-bar"></div></div>
+        <div class="f-screen">
+          <div class="f1-header">
+            <div class="f1-av">CS</div>
+            <div class="f1-info">
+              <h5>CivicSnap</h5>
+              <p>● online</p>
+            </div>
+          </div>
+          <div class="f1-msgs">
+            <div style="text-align:center; font-size:0.55rem; color:var(--wa-text-muted); background:rgba(11,20,26,0.8); padding:2px 8px; border-radius:5px; align-self:center; margin-bottom:3px;">Today</div>
+            <div class="f1-bubble-in">
+              👋 Hi! Send me a photo of any civic issue and I'll file a complaint instantly!
+              <div class="f1-time">10:31</div>
+            </div>
+            <div class="f1-bubble-out">
+              <div class="f1-img">🕳️</div>
+              Big pothole on main road
+              <div class="f1-time">10:32 <span class="f1-ticks">✓✓</span></div>
+            </div>
+            <div class="f1-bubble-in" style="display:flex; align-items:center; gap:6px;">
+              <div class="spinner"></div> Analysing your photo...
+              <div class="f1-time">10:32</div>
+            </div>
+          </div>
+          <div class="f1-input">
+            <div class="f1-field">Type message...</div>
+            <div class="f1-send">➤</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Frame 2 -->
+    <div class="proto-frame reveal reveal-delay-1">
+      <div style="display:flex; align-items:center; gap:8px;">
+        <div class="frame-number">2</div>
+        <div class="frame-label">AI Processing</div>
+      </div>
+      <div class="frame-phone">
+        <div class="frame-notch"><div class="frame-notch-bar"></div></div>
+        <div class="f-screen f2-screen">
+          <div class="f2-header">
+            <div class="f2-ai-av">🤖</div>
+            <div class="f1-info">
+              <h5>CivicSnap AI</h5>
+              <p style="color:var(--accent-blue)">● processing</p>
+            </div>
+          </div>
+          <div class="f2-msgs">
+            <div class="f2-processing">
+              <div class="f2-processing-title">
+                <div class="spinner"></div>
+                Agentic AI Processing...
+              </div>
+              <div class="f2-step done"><span class="f2-check">✓</span> Image received & decoded</div>
+              <div class="f2-step done"><span class="f2-check">✓</span> Issue classified: Pothole</div>
+              <div class="f2-step done"><span class="f2-check">✓</span> GPS extracted: 19.07°N 72.87°E</div>
+              <div class="f2-step active"><div class="spinner"></div> Drafting complaint text...</div>
+              <div class="f2-step" style="opacity:0.4">○ Routing to department</div>
+              <div class="f2-step" style="opacity:0.4">○ Filing on CPGRAMS</div>
+            </div>
+            <div class="f1-bubble-in" style="max-width:90%; margin-top:4px;">
+              📋 <strong>Draft complaint generated:</strong><br>
+              "Road surface damage (pothole) at Ward 42, Mumbai. Size: ~60cm. Risk to vehicles and pedestrians."
+              <div class="f1-time">10:33</div>
+            </div>
+          </div>
+          <div class="f1-input">
+            <div class="f1-field">Reply or add details...</div>
+            <div class="f1-send">➤</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Frame 3 -->
+    <div class="proto-frame reveal reveal-delay-2">
+      <div style="display:flex; align-items:center; gap:8px;">
+        <div class="frame-number">3</div>
+        <div class="frame-label">Ticket Confirmed</div>
+      </div>
+      <div class="frame-phone">
+        <div class="frame-notch"><div class="frame-notch-bar"></div></div>
+        <div class="f-screen">
+          <div class="f1-header">
+            <div class="f1-av">CS</div>
+            <div class="f1-info">
+              <h5>CivicSnap</h5>
+              <p style="color:var(--wa-green)">● complaint filed</p>
+            </div>
+          </div>
+          <div class="f1-msgs">
+            <div class="f3-ticket">
+              <div class="f3-ticket-header">🎫 Complaint Successfully Filed</div>
+              <div class="f3-ticket-row">
+                <span class="f3-ticket-label">Ticket ID</span>
+                <span class="f3-ticket-val">#CIV-2847</span>
+              </div>
+              <div class="f3-ticket-row">
+                <span class="f3-ticket-label">Issue</span>
+                <span class="f3-ticket-val">Pothole</span>
+              </div>
+              <div class="f3-ticket-row">
+                <span class="f3-ticket-label">Location</span>
+                <span class="f3-ticket-val">Ward 42, Mumbai</span>
+              </div>
+              <div class="f3-ticket-row">
+                <span class="f3-ticket-label">Dept.</span>
+                <span class="f3-ticket-val">PWD Mumbai</span>
+              </div>
+              <div class="f3-ticket-row">
+                <span class="f3-ticket-label">Est. Fix</span>
+                <span class="f3-ticket-val">72 hours</span>
+              </div>
+              <div class="f3-ticket-row" style="border:none;">
+                <span class="f3-ticket-label">Status</span>
+                <span class="f3-status">● Assigned</span>
+              </div>
+            </div>
+            <div class="f1-bubble-in" style="margin-top:4px;">
+              You'll receive updates here when a worker is assigned and when it's resolved. 📲
+              <div class="f1-time">10:34</div>
+            </div>
+          </div>
+          <div class="f1-input">
+            <div class="f1-field">Track ticket #CIV-2847</div>
+            <div class="f1-send">➤</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Frame 4 -->
+    <div class="proto-frame reveal reveal-delay-3">
+      <div style="display:flex; align-items:center; gap:8px;">
+        <div class="frame-number">4</div>
+        <div class="frame-label">Issue Resolved</div>
+      </div>
+      <div class="frame-phone">
+        <div class="frame-notch"><div class="frame-notch-bar"></div></div>
+        <div class="f-screen">
+          <div class="f1-header">
+            <div class="f1-av" style="background: linear-gradient(135deg, #075e54, var(--wa-green));">CS</div>
+            <div class="f1-info">
+              <h5>CivicSnap</h5>
+              <p style="color:var(--wa-green)">● resolved ✓</p>
+            </div>
+          </div>
+          <div class="f1-msgs">
+            <div style="text-align:center; font-size:0.55rem; color:var(--wa-text-muted); background:rgba(11,20,26,0.8); padding:2px 8px; border-radius:5px; align-self:center; margin-bottom:3px;">3 days later</div>
+            <div class="f4-resolved">
+              <div class="f4-resolved-header">✅ Issue Resolved — #CIV-2847</div>
+              <div class="f4-photo">🛣️</div>
+              <div class="f4-text">
+                Pothole at Ward 42, Mumbai has been repaired by PWD Mumbai. Tar patching completed and road surface restored.
+              </div>
+              <div style="font-size:0.55rem; color:var(--wa-text-muted); margin-bottom:5px; display:flex; justify-content:space-between;">
+                <span>Filed: Mar 7</span>
+                <span>Resolved: Mar 10</span>
+              </div>
+              <div class="f4-rating">
+                Rate this resolution:
+                <span style="color:#FFD700;">★★★★★</span>
+              </div>
+            </div>
+            <div class="f1-bubble-out">
+              ⭐⭐⭐⭐⭐ Great job, thank you!
+              <div class="f1-time">Mar 10 <span class="f1-ticks">✓✓</span></div>
+            </div>
+          </div>
+          <div class="f1-input">
+            <div class="f1-field">File another complaint...</div>
+            <div class="f1-send">➤</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Interactive Demo -->
+  <div style="text-align:center; margin-bottom:2rem;">
+    <div class="section-label" style="justify-content:center; display:flex; margin-bottom:0.5rem;">Interactive Demo</div>
+    <h3 style="font-family:var(--font-display); font-size:1.5rem; font-weight:700; color:var(--wa-text);">Try the <span style="color:var(--wa-green)">Live Chatbot</span></h3>
+  </div>
+
+  <div class="demo-container">
+    <div class="demo-header">
+      <div class="demo-avatar">📱</div>
+      <div class="demo-info">
+        <h3>CivicSnap Bot</h3>
+        <p>● online — AI-powered civic assistant</p>
+      </div>
+    </div>
+
+    <div class="demo-chat" id="demoChat">
+      <div class="demo-date">Today</div>
+      <div class="demo-msg-in">
+        👋 Hello! I'm <strong>CivicSnap</strong> — your AI civic assistant.<br><br>
+        Send me a photo or describe any civic issue in your area and I'll file a complaint automatically!
+        <div class="demo-msg-time">10:30 AM</div>
+      </div>
+    </div>
+
+    <div class="demo-quick-replies" id="demoQR">
+      <button class="qr-btn" onclick="sendQuickReply('🕳️ Pothole on my street')">🕳️ Pothole</button>
+      <button class="qr-btn" onclick="sendQuickReply('💡 Broken streetlight')">💡 Streetlight</button>
+      <button class="qr-btn" onclick="sendQuickReply('🚰 Sewage overflow')">🚰 Sewage</button>
+      <button class="qr-btn" onclick="sendQuickReply('🗑️ Garbage not collected')">🗑️ Garbage</button>
+    </div>
+
+    <div class="demo-input-bar">
+      <input type="text" class="demo-input" id="demoInput" placeholder="Type your complaint or choose above..." onkeydown="if(event.key==='Enter') sendMsg()">
+      <button class="demo-send" onclick="sendMsg()">➤</button>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════ -->
+<!--  IMPACT                            -->
+<!-- ══════════════════════════════════ -->
+<section class="impact-section" id="impact">
+  <div class="impact-layout">
+    <div class="impact-text reveal">
+      <div class="section-label">Impact & Vision</div>
+      <h2 class="section-title">Built for India.<br><span style="color:var(--wa-green)">Aligned with India.</span></h2>
+      <p class="section-sub">CivicSnap isn't just a product — it's a civic infrastructure upgrade. By meeting citizens where they already are (WhatsApp), we remove every barrier between a problem and its solution.</p>
+      <div class="alignment-list">
+        <div class="align-item"><span class="align-item-icon">🇮🇳</span>Viksit Bharat 2047 — Urban infrastructure vision</div>
+        <div class="align-item"><span class="align-item-icon">🗣️</span>Digital India BHASHINI — National language AI mission</div>
+        <div class="align-item"><span class="align-item-icon">📋</span>NextGen CPGRAMS — Smart grievance redressal</div>
+        <div class="align-item"><span class="align-item-icon">🗳️</span>Digital Democracy — India Innovates 2026, Domain 02</div>
+      </div>
+    </div>
+
+    <div class="reveal reveal-delay-2">
+      <div class="section-label" style="margin-bottom:1.5rem">Scale Roadmap</div>
+      <div class="roadmap">
+        <div class="roadmap-item">
+          <div class="roadmap-badge">PHASE 1</div>
+          <div class="roadmap-content">
+            <h4>Hackathon Demo</h4>
+            <p>Functional prototype handling 5 complaint types — pothole, sewage, streetlight, garbage, road damage — demonstrated live at Bharat Mandapam.</p>
+          </div>
+        </div>
+        <div class="roadmap-item">
+          <div class="roadmap-badge">PHASE 2</div>
+          <div class="roadmap-content">
+            <h4>10 Delhi MCD Ward Offices</h4>
+            <p>Pilot deployment handling real citizen grievances across 10 Municipal Corporation of Delhi wards. Measure resolution time reduction.</p>
+          </div>
+        </div>
+        <div class="roadmap-item">
+          <div class="roadmap-badge">PHASE 3</div>
+          <div class="roadmap-content">
+            <h4>2.5 Lakh Panchayats via UMANG</h4>
+            <p>National rollout integrated with UMANG platform, reaching every Gram Panchayat in India across 22+ languages via Bhashini.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════ -->
+<!--  FOOTER                            -->
+<!-- ══════════════════════════════════ -->
+<footer>
+  <div class="footer-brand">
+    <div class="dot">📱</div>
+    CivicSnap.ai
+  </div>
+  <div class="footer-meta">
+    "Where a Citizen's Camera Becomes Their Voice"<br>
+    <span style="color:var(--wa-text-muted); font-size:0.7rem;">No app. No login. No language barrier. Just WhatsApp.</span>
+  </div>
+  <div class="footer-event">
+    India Innovates 2026<br>
+    Bharat Mandapam · 28 March<br>
+    Domain 02 — Digital Democracy
+  </div>
+</footer>
+
+<script>
+  /* ══════════════════════════════
+     SCROLL REVEAL
+  ══════════════════════════════ */
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) e.target.classList.add('visible');
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  /* ══════════════════════════════
+     STEP SWITCHER
+  ══════════════════════════════ */
+  const stepData = [
+    {
+      title: "Step 01 — Citizen Snaps Photo",
+      content: `
+        <div class="flow-box highlight"><div class="icon">📸</div><div><strong>Camera captures issue</strong><br><span style="color:var(--wa-text-muted);font-size:0.78rem;">Photo + GPS metadata embedded in EXIF</span></div></div>
+        <div class="flow-arrow">↓</div>
+        <div class="flow-box"><div class="icon">📍</div><div><strong>Location auto-tagged</strong><br><span style="color:var(--wa-text-muted);font-size:0.78rem;">Lat 19.0760°N, Lon 72.8777°E</span></div></div>
+        <div class="flow-arrow">↓</div>
+        <div class="flow-box"><div class="icon">💾</div><div><strong>Ready to send</strong><br><span style="color:var(--wa-text-muted);font-size:0.78rem;">Image queued for WhatsApp upload</span></div></div>
+      `
+    },
+    {
+      title: "Step 02 — Send on WhatsApp",
+      content: `
+        <div class="flow-box highlight"><div class="icon">💬</div><div><strong>Message sent to CivicSnap number</strong><br><span style="color:var(--wa-text-muted);font-size:0.78rem;">Works in Hindi, Tamil, Bengali, 20+ langs</span></div></div>
+        <div class="flow-arrow">↓</div>
+        <div class="flow-box"><div class="icon">🔄</div><div><strong>WhatsApp Business API receives</strong><br><span style="color:var(--wa-text-muted);font-size:0.78rem;">Webhook triggers n8n workflow instantly</span></div></div>
+        <div class="flow-arrow">↓</div>
+        <div class="flow-box"><div class="icon">⚡</div><div><strong>Sub-second ingestion</strong><br><span style="color:var(--wa-text-muted);font-size:0.78rem;">No queue, no delay, immediate processing</span></div></div>
+      `
+    },
+    {
+      title: "Step 03 — AI Reads & Classifies",
+      content: `
+        <div class="flow-box highlight"><div class="icon">🧠</div><div><strong>Vision AI analyses image</strong><br><span style="color:var(--wa-text-muted);font-size:0.78rem;">Detects: Pothole, Sewage, Streetlight, Garbage...</span></div></div>
+        <div class="flow-arrow">↓</div>
+        <div class="flow-box"><div class="icon">📍</div><div><strong>GPS + address resolved</strong><br><span style="color:var(--wa-text-muted);font-size:0.78rem;">EXIF data → reverse geocoded to ward address</span></div></div>
+        <div class="flow-arrow">↓</div>
+        <div class="flow-box"><div class="icon">📋</div><div><strong>Complaint text generated</strong><br><span style="color:var(--wa-text-muted);font-size:0.78rem;">Formal CPGRAMS-compliant complaint drafted</span></div></div>
+      `
+    },
+    {
+      title: "Step 04 — CPGRAMS Auto-Filed",
+      content: `
+        <div class="flow-box highlight"><div class="icon">🏛️</div><div><strong>n8n routes to correct dept.</strong><br><span style="color:var(--wa-text-muted);font-size:0.78rem;">PWD / MCD / BMC based on issue + location</span></div></div>
+        <div class="flow-arrow">↓</div>
+        <div class="flow-box"><div class="icon">🎫</div><div><strong>Ticket ID generated</strong><br><span style="color:var(--wa-text-muted);font-size:0.78rem;">CPGRAMS returns #CIV-XXXX tracking number</span></div></div>
+        <div class="flow-arrow">↓</div>
+        <div class="flow-box"><div class="icon">💬</div><div><strong>Citizen notified instantly</strong><br><span style="color:var(--wa-text-muted);font-size:0.78rem;">WhatsApp confirmation with full ticket details</span></div></div>
+      `
+    },
+    {
+      title: "Step 05 — Field Worker Dispatched",
+      content: `
+        <div class="flow-box highlight"><div class="icon">👷</div><div><strong>Dept. receives assignment</strong><br><span style="color:var(--wa-text-muted);font-size:0.78rem;">Officer gets ticket on CPGRAMS dashboard</span></div></div>
+        <div class="flow-arrow">↓</div>
+        <div class="flow-box"><div class="icon">🗺️</div><div><strong>Field worker sent to GPS location</strong><br><span style="color:var(--wa-text-muted);font-size:0.78rem;">Exact coordinates from original photo</span></div></div>
+        <div class="flow-arrow">↓</div>
+        <div class="flow-box"><div class="icon">📷</div><div><strong>Resolution photo captured</strong><br><span style="color:var(--wa-text-muted);font-size:0.78rem;">Worker uploads before/after proof to CPGRAMS</span></div></div>
+      `
+    },
+    {
+      title: "Step 06 — Citizen Gets Confirmed",
+      content: `
+        <div class="flow-box highlight"><div class="icon">✅</div><div><strong>CPGRAMS marks ticket closed</strong><br><span style="color:var(--wa-text-muted);font-size:0.78rem;">Resolution status webhook fires to n8n</span></div></div>
+        <div class="flow-arrow">↓</div>
+        <div class="flow-box"><div class="icon">📸</div><div><strong>WhatsApp sends proof photo</strong><br><span style="color:var(--wa-text-muted);font-size:0.78rem;">Before/after in same conversation thread</span></div></div>
+        <div class="flow-arrow">↓</div>
+        <div class="flow-box"><div class="icon">⭐</div><div><strong>Rating request sent</strong><br><span style="color:var(--wa-text-muted);font-size:0.78rem;">Citizen rates resolution 1-5 stars via WA</span></div></div>
+      `
+    }
+  ];
+
+  function selectStep(idx) {
+    document.querySelectorAll('.step-item').forEach((el, i) => {
+      el.classList.toggle('active', i === idx);
+    });
+    document.getElementById('stepVisualTitle').textContent = stepData[idx].title;
+    document.getElementById('stepVisualContent').innerHTML = stepData[idx].content;
+  }
+
+  /* ══════════════════════════════
+     MAP TABS
+  ══════════════════════════════ */
+  function switchMap(which) {
+    document.querySelectorAll('.map-tab').forEach((tab, i) => {
+      tab.classList.toggle('active', (which === 'before' && i === 0) || (which === 'after' && i === 1));
+    });
+    document.getElementById('map-before').classList.toggle('active', which === 'before');
+    document.getElementById('map-after').classList.toggle('active', which === 'after');
+  }
+
+  /* ══════════════════════════════
+     DEMO CHATBOT
+  ══════════════════════════════ */
+  const chat = document.getElementById('demoChat');
+  const input = document.getElementById('demoInput');
+  let step = 0;
+  let lastIssue = '';
+
+  const issueResponses = {
+    'pothole': { type:'Pothole', dept:'PWD Mumbai', time:'72 hours', area:'Ward 42, Andheri East' },
+    'streetlight': { type:'Broken Streetlight', dept:'BEST / MSEDCL', time:'48 hours', area:'Ward 18, Bandra West' },
+    'sewage': { type:'Sewage Overflow', dept:'BMC (Water)', time:'24 hours', area:'Ward 31, Kurla' },
+    'garbage': { type:'Garbage Not Collected', dept:'SWM Department', time:'24 hours', area:'Ward 55, Mulund' },
+  };
+
+  function getTime() {
+    return new Date().toLocaleTimeString('en-IN', {hour:'2-digit', minute:'2-digit'});
+  }
+
+  function addMsg(text, isOut, extra = '') {
+    const div = document.createElement('div');
+    div.className = isOut ? 'demo-msg-out' : 'demo-msg-in';
+    div.innerHTML = text + `<div class="demo-msg-time">${getTime()}${isOut ? ' <span class="demo-ticks">✓✓</span>' : ''}</div>`;
+    chat.appendChild(div);
+    if(extra) {
+      const ex = document.createElement('div');
+      ex.innerHTML = extra;
+      chat.appendChild(ex.firstChild);
+    }
+    chat.scrollTop = chat.scrollHeight;
+  }
+
+  function addTyping() {
+    const d = document.createElement('div');
+    d.className = 'demo-typing';
+    d.id = 'typingIndicator';
+    d.innerHTML = '<div class="typing-dot"></div><div class="typing-dot"></div><div class="typing-dot"></div>';
+    chat.appendChild(d);
+    chat.scrollTop = chat.scrollHeight;
+  }
+
+  function removeTyping() {
+    const t = document.getElementById('typingIndicator');
+    if(t) t.remove();
+  }
+
+  function addTicket(info) {
+    const ticket = document.createElement('div');
+    ticket.className = 'demo-ticket';
+    const tid = 'CIV-' + Math.floor(2000 + Math.random()*5000);
+    ticket.innerHTML = `
+      <div class="demo-ticket-head">🎫 Complaint Successfully Filed</div>
+      <div class="demo-ticket-row"><span class="dtl">Ticket ID</span><span class="dtv">#${tid}</span></div>
+      <div class="demo-ticket-row"><span class="dtl">Issue</span><span class="dtv">${info.type}</span></div>
+      <div class="demo-ticket-row"><span class="dtl">Location</span><span class="dtv">${info.area}</span></div>
+      <div class="demo-ticket-row"><span class="dtl">Assigned to</span><span class="dtv">${info.dept}</span></div>
+      <div class="demo-ticket-row"><span class="dtl">Est. Resolution</span><span class="dtv">${info.time}</span></div>
+      <div class="demo-ticket-row" style="border:none;"><span class="dtl">Status</span><span style="color:var(--wa-green);font-size:0.72rem;font-weight:700;">● Assigned</span></div>
+    `;
+    chat.appendChild(ticket);
+    chat.scrollTop = chat.scrollHeight;
+  }
+
+  function classify(msg) {
+    const m = msg.toLowerCase();
+    if(m.includes('pothole') || m.includes('road') || m.includes('pit') || m.includes('🕳️')) return 'pothole';
+    if(m.includes('streetlight') || m.includes('light') || m.includes('lamp') || m.includes('💡')) return 'streetlight';
+    if(m.includes('sewage') || m.includes('drain') || m.includes('water') || m.includes('🚰')) return 'sewage';
+    if(m.includes('garbage') || m.includes('waste') || m.includes('trash') || m.includes('🗑️')) return 'garbage';
+    return null;
+  }
+
+  function sendQuickReply(text) {
+    document.getElementById('demoInput').value = text;
+    sendMsg();
+  }
+
+  function sendMsg() {
+    const val = input.value.trim();
+    if(!val) return;
+    input.value = '';
+
+    addMsg(val, true);
+
+    const issue = classify(val);
+
+    if(issue) {
+      lastIssue = issue;
+      addTyping();
+      setTimeout(() => {
+        removeTyping();
+        addMsg('🤖 <strong>Analysing your report...</strong><br><br>✅ Issue type: <strong>' + issueResponses[issue].type + '</strong><br>📍 Location: Auto-detected via GPS<br>🏛️ Routing to: <strong>' + issueResponses[issue].dept + '</strong>', false);
+        addTyping();
+        setTimeout(() => {
+          removeTyping();
+          addTicket(issueResponses[issue]);
+          setTimeout(() => {
+            addMsg("📲 You'll receive WhatsApp updates as your complaint progresses. You can also type your ticket ID anytime to check status!", false);
+            document.getElementById('demoQR').innerHTML = `
+              <button class="qr-btn" onclick="sendQuickReply('Track my complaint')">📋 Track Status</button>
+              <button class="qr-btn" onclick="sendQuickReply('File another complaint')">📸 New Complaint</button>
+            `;
+          }, 500);
+        }, 1500);
+      }, 1200);
+    } else if(val.toLowerCase().includes('track') || val.toLowerCase().includes('status')) {
+      addTyping();
+      setTimeout(() => {
+        removeTyping();
+        addMsg('🔍 Checking your complaint status...<br><br>📋 <strong>#CIV-2847</strong> — Pothole, Ward 42<br>Status: <span style="color:#F39C12">🔧 In Progress</span><br>Worker assigned: <strong>Rajan M.</strong><br>Expected completion: <strong>Tomorrow by 6 PM</strong>', false);
+      }, 1000);
+    } else if(val.toLowerCase().includes('new') || val.toLowerCase().includes('another')) {
+      addTyping();
+      setTimeout(() => {
+        removeTyping();
+        addMsg("Sure! Send me a photo or describe the next civic issue you'd like to report. I handle potholes, broken streetlights, sewage overflows, garbage collection, and more! 📸", false);
+        document.getElementById('demoQR').innerHTML = `
+          <button class="qr-btn" onclick="sendQuickReply('🕳️ Pothole on my street')">🕳️ Pothole</button>
+          <button class="qr-btn" onclick="sendQuickReply('💡 Broken streetlight')">💡 Streetlight</button>
+          <button class="qr-btn" onclick="sendQuickReply('🚰 Sewage overflow')">🚰 Sewage</button>
+          <button class="qr-btn" onclick="sendQuickReply('🗑️ Garbage not collected')">🗑️ Garbage</button>
+        `;
+      }, 800);
+    } else {
+      addTyping();
+      setTimeout(() => {
+        removeTyping();
+        addMsg("I can help you file complaints for <strong>potholes, broken streetlights, sewage issues, and garbage collection</strong>. Please describe your issue or choose one of the quick options below! 👇", false);
+      }, 900);
+    }
+  }
+</script>
+</body>
+</html>
